@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment Complete</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="setup-body">
+  <main class="info-card">
+    <h1>{% if early %}Session Ended{% else %}Experiment Complete{% endif %}</h1>
+    <p class="info-body">
+      {% if early %}
+        Your session has been ended and your responses up to this point have been saved. Thank you for your time.
+      {% else %}
+        You have reached the end of the tasks. Thank you for your time and effort in contributing to this study.
+      {% endif %}
+    </p>
+
+    <div class="complete-notice">
+      Please leave this screen open and notify the researcher so they can complete the final
+      administrative steps and provide your debriefing information.
+    </div>
+
+    <div class="researcher-reset">
+      <a href="{{ url_for('reset_session') }}">Researcher: Start New Session</a>
+    </div>
+  </main>
+</body>
+</html>

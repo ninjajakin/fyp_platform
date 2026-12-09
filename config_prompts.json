@@ -1,0 +1,38 @@
+{
+  "escalation": {
+    "min_words_to_pass": 4,
+    "always_ask_followup": false,
+    "withdrawal_phrases": [
+      "idk",
+      "i dont know",
+      "i don't know",
+      "dunno",
+      "nothing",
+      "none",
+      "no",
+      "nope",
+      "na",
+      "n/a",
+      "pass",
+      "skip",
+      "no idea",
+      "not sure",
+      "forgot"
+    ],
+    "closing_message": "Thank you for sharing. Click below to continue to the next question."
+  },
+  "prompts": {
+    "V1": {
+      "label": "Procedural / Thought Process",
+      "strike_1": "Walk me through your thought process, from the moment you saw the puzzle to the moment you submitted your answer.",
+      "strike_2": "Try tracing back your steps. What did you notice first when you looked at the grid?",
+      "strike_3": "Take a moment and try to think of anything else, even a brief impression, before we move on."
+    },
+    "V2": {
+      "label": "Open / Affective-Permissive",
+      "strike_1": "How did that question go for you? Share whatever came to mind while working on it and seeing the result.",
+      "strike_2": "Was there anything else going through your head while you were working on it?",
+      "strike_3": "Take a moment to jot down any other quick thought or reaction before we continue."
+    }
+  }
+}

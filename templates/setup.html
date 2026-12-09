@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Setup — Cognitive Workflows Study</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="setup-body">
+  <main class="setup-card">
+    <h1>Pilot Session Setup</h1>
+    <p class="muted">Enter anonymized participant details and choose the counterbalanced profile.</p>
+
+    <form method="POST" action="{{ url_for('setup') }}" class="setup-form">
+      <label>
+        Participant ID (Anonymized)
+        <input type="text" name="participant_id" value="P001" required />
+      </label>
+
+      <label>
+        Session Profile
+        <select name="profile_key" required>
+          {% for key, p in profiles.items() %}
+            <option value="{{ key }}">{{ key }} — Prompt {{ p.prompt_version }} ({{ p.rig_order }})</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <div class="form-row">
+        <label>
+          Age
+          <input type="number" name="age" min="18" max="60" placeholder="21" />
+        </label>
+        <label>
+          Year of Study
+          <input type="text" name="year_of_study" placeholder="Year 3" />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>
+          Primary Language Background
+          <input type="text" name="language_bg" placeholder="English (L1)" />
+        </label>
+        <label>
+          Years Lived in Singapore
+          <input type="number" name="years_sg" min="0" max="60" placeholder="21" />
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary full-width">Launch Session</button>
+    </form>
+  </main>
+</body>
+</html>

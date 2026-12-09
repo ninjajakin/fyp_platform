@@ -1,0 +1,419 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.hidden { display: none !important; }
+
+/* Setup Page */
+.setup-body {
+  background: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.setup-card {
+  background: #fff;
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.setup-card h1 { margin: 0 0 6px; font-size: 22px; }
+.muted { color: #6b7280; font-size: 14px; margin: 0 0 20px; }
+
+.setup-form { display: flex; flex-direction: column; gap: 14px; }
+.setup-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+.setup-form input, .setup-form select {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full-width { width: 100%; margin-top: 8px; }
+
+/* Top Sticky Bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #dedede;
+  border-bottom: 1px solid #cfcfcf;
+}
+
+.top-bar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.phase-label { font-size: 17px; font-weight: 500; }
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.timer-display { font-size: 16px; }
+#timer { font-variant-numeric: tabular-nums; font-weight: 500; margin-left: 6px; }
+
+.btn-end-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #dc6b6b;
+  color: #111827;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.btn-end-session:hover { background: #cf5959; }
+
+/* Main Experiment Layout */
+.experiment-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+.instruction-text {
+  font-size: 16px;
+  margin: 0 0 20px;
+}
+
+/* 3x3 Matrix + Expand Button */
+.matrix-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.matrix-img {
+  width: 280px;
+  height: auto;
+  border: 1px solid #e5e7eb;
+  cursor: zoom-in;
+}
+
+.expand-btn {
+  background: #fff;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.expand-btn:hover { background: #f3f4f6; }
+
+/* 4x2 Options Grid */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px 24px;
+  max-width: 780px;
+  margin: 0 auto 28px;
+}
+
+.option-card {
+  position: relative;
+  border: 1.5px solid #9ca3af;
+  border-radius: 12px;
+  padding: 16px 12px 12px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.option-card:hover { border-color: #2563eb; }
+.option-card.selected {
+  border: 2px solid #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.option-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-card.selected .option-badge {
+  background: #2563eb;
+  color: #fff;
+}
+
+.option-img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+/* Buttons */
+.submit-row { text-align: center; margin-bottom: 24px; }
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 30px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-primary:hover { background: #1d4ed8; }
+.btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+
+/* Feedback Banner */
+.feedback-section {
+  text-align: center;
+  margin: 28px auto 36px;
+  max-width: 560px;
+}
+
+.feedback-banner {
+  background: #e5e5e5;
+  border-radius: 12px;
+  padding: 14px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 16px;
+}
+
+.feedback-thumb { width: 58px; height: 58px; object-fit: contain; }
+.status-correct { color: #15803d; }
+.status-incorrect { color: #dc2626; }
+
+.scroll-hint {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Chat Section */
+.chat-section {
+  max-width: 680px;
+  margin: 36px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.chat-bubble {
+  max-width: 78%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.chat-bubble.bot { align-self: flex-start; background: #e5e7eb; color: #111827; }
+.chat-bubble.user { align-self: flex-end; background: #2563eb; color: #ffffff; }
+
+.chat-input-bar {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.chat-input-bar textarea {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox-content {
+  position: relative;
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 520px;
+  max-height: 80vh;
+  width: 100%;
+  height: auto;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #111827;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Stage 1 Dev Footer */
+.dev-nav {
+  margin-top: 64px;
+  padding-top: 16px;
+  border-top: 1px dashed #d1d5db;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #6b7280;
+}
+.dev-nav-links { display: flex; gap: 16px; }
+.dev-nav-links a { color: #2563eb; text-decoration: none; font-weight: 500; }
+
+/* Stage 2 Additions: Timer Warning, Locked Grid & Next Button */
+.timer-warning {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.options-grid.locked .option-card {
+  cursor: default;
+  opacity: 0.78;
+}
+
+.options-grid.locked .option-card.selected {
+  opacity: 1;
+}
+
+.next-row {
+  margin-top: 20px;
+}
+
+/* Stage 3 Additions: Chat Helper */
+.chat-helper {
+  margin: 6px 0 0 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Stage 4 Additions: Interstitials, Complete Screen & Save Lock */
+.info-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 640px;
+  padding: 40px 36px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.info-card h1 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  color: #111827;
+}
+
+.info-body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #374151;
+  margin: 0 0 18px;
+}
+
+.info-guidelines {
+  margin: 0 0 28px;
+  padding-left: 20px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.info-guidelines li {
+  margin-bottom: 8px;
+}
+
+.info-actions {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.complete-notice {
+  background: #f3f4f6;
+  border-left: 4px solid #2563eb;
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1f2937;
+  margin-top: 20px;
+}
+
+.researcher-reset {
+  margin-top: 36px;
+  text-align: right;
+  font-size: 12px;
+}
+
+.researcher-reset a {
+  color: #9ca3af;
+  text-decoration: none;
+}
+.researcher-reset a:hover {
+  color: #374151;
+  text-decoration: underline;
+}
+
+.btn-disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}

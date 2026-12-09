@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="setup-body">
+  <main class="info-card">
+    <h1>{{ headline }}</h1>
+    <p class="info-body">{{ body_text }}</p>
+
+    {% if guidelines %}
+      <ul class="info-guidelines">
+        {% for item in guidelines %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="info-actions">
+      <a href="{{ next_url }}" class="btn-primary" style="text-decoration: none; display: inline-block;">
+        {{ button_text }}
+      </a>
+    </div>
+  </main>
+</body>
+</html>
