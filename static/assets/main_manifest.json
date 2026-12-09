@@ -136,12 +136,12 @@
           "enabled": true,
           "original_file": "problem_original.png",
           "modified_file": "problem.png",
-          "target_cell": "[PLACEHOLDER: e.g., Row 2, Col 3]",
-          "target_element": "[PLACEHOLDER: e.g., LittleShape]",
-          "broken_rule": "[PLACEHOLDER: e.g., PROGRESSION(SIZE) or ARITHMETIC(LITTLESHAPENUMBER)]",
-          "modification_description": "[PLACEHOLDER: Describe exact visual edit made]",
+          "target_cell": "(0, 0), (1, 1)",
+          "target_element": "LittleShape",
+          "broken_rule": "DISTRIBUTE_THREE(COLOR)",
+          "modification_description": "LittleShape COLOR was changed to YELLOW to introduce 4 colors total in matrix.",
           "edited_by": "PI",
-          "edit_date": "[PLACEHOLDER: YYYY-MM-DD]"
+          "edit_date": "2026-12-09"
         }
       },
       "correct_option": null,
@@ -185,12 +185,12 @@
           "enabled": true,
           "original_file": "problem_original.png",
           "modified_file": "problem.png",
-          "target_cell": "[PLACEHOLDER: e.g., Row 2, Col 3]",
-          "target_element": "[PLACEHOLDER: e.g., Line or LittleShape]",
-          "broken_rule": "[PLACEHOLDER: e.g., PROGRESSION(ANGLE) or ARITHMETIC(LINENUMBER)]",
-          "modification_description": "[PLACEHOLDER: Describe exact visual edit made]",
+          "target_cell": "(0, 2), (1, 1)",
+          "target_element": "LittleShape",
+          "broken_rule": "PROGRESSION(ANGLE)",
+          "modification_description": "(0, 2) LittleShape rotated additional 72 degrees counter-clockwise, (1, 1) LittleShape rotated 144 degrees counter-clockwise.",
           "edited_by": "PI",
-          "edit_date": "[PLACEHOLDER: YYYY-MM-DD]"
+          "edit_date": "2026-12-09"
         }
       },
       "correct_option": null,
