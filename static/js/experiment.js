@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     timeLimitSec: parseInt(root.dataset.timeLimit, 10),
     isRigged: JSON.parse(root.dataset.rigged),
     correctOption: JSON.parse(root.dataset.correct),
-    triggerReflection: JSON.parse(root.dataset.reflection),
+    reflectionMode: root.dataset.reflectionMode,
     optionOrder: JSON.parse(root.dataset.optionOrder),
     promptSet: JSON.parse(root.dataset.promptSet),
     escalation: JSON.parse(root.dataset.escalation),
@@ -100,8 +100,11 @@ async function saveTrialData(targetBtn) {
 
   function updateTimerDisplay() {
     timerEl.textContent = formatTime(remainingSec);
+    timerEl.classList.remove("timer-amber", "timer-red-flash");
     if (remainingSec <= 15) {
-      timerEl.classList.add("timer-warning");
+      timerEl.classList.add("timer-red-flash");
+    } else if (remainingSec <= 30) {
+      timerEl.classList.add("timer-amber");
     }
   }
 
@@ -207,8 +210,19 @@ async function saveTrialData(targetBtn) {
   function isMinimalOrWithdrawal(text) {
     const normalized = text.trim().toLowerCase().replace(/[.,!?;:]+$/g, "");
     if (!normalized) return true;
+
+    const words = countWords(normalized);
     if (config.escalation.withdrawal_phrases.includes(normalized)) return true;
-    return countWords(normalized) < config.escalation.min_words_to_pass;
+    if (words < config.escalation.min_words_to_pass) return true;
+
+    // Catch short copycat replies like "same as prev qn" without flagging long reflections
+    const maxShortcutWords = config.escalation.shortcut_max_words || 10;
+    const shortcuts = config.escalation.shortcut_substrings || [];
+    if (words <= maxShortcutWords) {
+      if (shortcuts.some((phrase) => normalized.includes(phrase))) return true;
+    }
+
+    return false;
   }
 
   function startReflection() {
@@ -359,6 +373,7 @@ async function saveTrialData(targetBtn) {
     isSubmitted = true;
 
     clearInterval(timerInterval);
+    timerEl.classList.remove("timer-red-flash");
     flushActiveHover();
 
     const timeOnTaskMs = Math.round(performance.now() - trialStartTime);
@@ -407,14 +422,22 @@ async function saveTrialData(targetBtn) {
       time_on_task_ms: timeOnTaskMs,
       hover_times_ms: hoverTimesMs,
       reflection: null,
+      reflection_mode: config.reflectionMode,
     };
 
-    if (config.triggerReflection) {
-        scrollHint.classList.remove("hidden");
-        startReflection();
+    let shouldReflect = false;
+    if (config.reflectionMode === "always") {
+      shouldReflect = true;
+    } else if (config.reflectionMode === "conditional_primary") {
+      shouldReflect = !isCorrect; // Q06: reflect only if incorrect or timed out
+    }
+
+    if (shouldReflect) {
+      scrollHint.classList.remove("hidden");
+      startReflection();
     } else {
-        nextQuestionRow.classList.remove("hidden");
-        saveTrialData(warmupNextBtn);
+      nextQuestionRow.classList.remove("hidden");
+      saveTrialData(warmupNextBtn);
     }
 
     feedbackSec.scrollIntoView({ behavior: "smooth" });

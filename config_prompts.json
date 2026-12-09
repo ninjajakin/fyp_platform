@@ -1,6 +1,7 @@
 {
   "escalation": {
-    "min_words_to_pass": 4,
+    "min_words_to_pass": 6,
+    "shortcut_max_words": 10,
     "always_ask_followup": false,
     "withdrawal_phrases": [
       "idk",
@@ -17,7 +18,29 @@
       "skip",
       "no idea",
       "not sure",
-      "forgot"
+      "forgot",
+      "same",
+      "ditto"
+    ],
+    "shortcut_substrings": [
+      "same as",
+      "same for",
+      "same thing",
+      "same method",
+      "same reasoning",
+      "same logic",
+      "same strategy",
+      "same pattern",
+      "prev qn",
+      "prev question",
+      "previous qn",
+      "previous question",
+      "last qn",
+      "last question",
+      "as before",
+      "like before",
+      "nothing much",
+      "no comment"
     ],
     "closing_message": "Thank you for sharing. Click below to continue to the next question."
   },
@@ -31,7 +54,7 @@
     "V2": {
       "label": "Open / Affective-Permissive",
       "strike_1": "How did that question go for you? Share whatever came to mind while working on it and seeing the result.",
-      "strike_2": "Was there anything else going through your head while you were working on it?",
+      "strike_2": "Could you elaborate a bit more on what went through your head specifically on this puzzle?",
       "strike_3": "Take a moment to jot down any other quick thought or reaction before we continue."
     }
   }

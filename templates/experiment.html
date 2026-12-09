@@ -40,93 +40,94 @@
     data-time-limit="{{ item.time_limit_sec }}"
     data-rigged="{{ item.rigged | tojson }}"
     data-correct="{{ item.correct_option | tojson }}"
-    data-reflection="{{ item.trigger_reflection | tojson }}"
+    data-reflection-mode="{{ item.reflection_mode }}"
     data-option-order="{{ item.option_order | tojson }}"
     data-prompt-set="{{ prompt_set | tojson | forceescape }}"
     data-escalation="{{ escalation_cfg | tojson | forceescape }}"
     data-next-url="{{ next_url }}"
-    >
-    <!-- Instruction -->
-    <p class="instruction-text">
-      Select the image that best completes the grid. <em>(Click the main image and double-click an option to enlarge)</em>
-    </p>
+  >
+    <div class="workspace-grid">
+      <!-- LEFT PANE: Sticky 3x3 Matrix -->
+      <aside class="matrix-pane">
+        <p class="instruction-text">
+          Select the image that best completes the grid. <em>(Click to the image or double-click an option to enlarge)</em>
+        </p>
 
-    <!-- 3x3 Matrix + Expand Button -->
-    <section class="matrix-wrapper">
-      <img
-        id="problem-img"
-        src="{{ item.problem_url }}"
-        alt="Matrix puzzle {{ item.pilot_id }}"
-        class="matrix-img zoomable"
-      />
-      <button type="button" class="expand-btn" id="expand-matrix-btn" title="Enlarge matrix">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2">
-          <polyline points="15 3 21 3 21 9"/>
-          <polyline points="9 21 3 21 3 15"/>
-          <line x1="21" y1="3" x2="14" y2="10"/>
-          <line x1="3" y1="21" x2="10" y2="14"/>
-        </svg>
-      </button>
-    </section>
+        <section class="matrix-wrapper">
+          <img
+            id="problem-img"
+            src="{{ item.problem_url }}"
+            alt="Matrix puzzle {{ item.pilot_id }}"
+            class="matrix-img zoomable"
+          />
+          <button type="button" class="expand-btn" id="expand-matrix-btn" title="Enlarge matrix">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2">
+              <polyline points="15 3 21 3 21 9"/>
+              <polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+          </button>
+        </section>
+      </aside>
 
-    <!-- 4x2 Options Grid -->
-    <section class="options-grid" id="options-grid">
-      {% for opt in item.options %}
-        <div class="option-card" data-option-id="{{ opt.option_id }}" data-display-slot="{{ loop.index }}">
-            <span class="option-badge">{{ loop.index }}</span>
-            <img
+      <!-- RIGHT PANE: 2x4 Options, Submit, Feedback & Chat -->
+      <div class="interaction-pane">
+        <section class="options-grid" id="options-grid">
+          {% for opt in item.options %}
+            <div class="option-card" data-option-id="{{ opt.option_id }}" data-display-slot="{{ loop.index }}">
+              <span class="option-badge">{{ loop.index }}</span>
+              <img
                 src="{{ opt.url }}"
                 alt="Option {{ loop.index }}"
                 class="option-img"
-            />
+              />
+            </div>
+          {% endfor %}
+        </section>
+
+        <div class="submit-row">
+          <button type="button" id="submit-btn" class="btn-primary" disabled>Submit</button>
         </div>
-      {% endfor %}
-    </section>
 
-    <!-- Submit Button -->
-    <div class="submit-row">
-      <button type="button" id="submit-btn" class="btn-primary" disabled>Submit</button>
-    </div>
-
-    <!-- Immediate Feedback Banner (Hidden until Submit) -->
-    <section id="feedback-section" class="feedback-section hidden">
-        <div class="feedback-banner">
+        <section id="feedback-section" class="feedback-section hidden">
+          <div class="feedback-banner">
             <span id="feedback-prefix">Your answer was:</span>
             <img id="selected-preview-img" src="" alt="Selected answer" class="feedback-thumb" />
             <span id="feedback-verdict">It was <strong id="feedback-status"></strong>.</span>
-        </div>
-        <p id="scroll-hint" class="scroll-hint hidden">Please scroll below to continue.</p>
-        <div id="next-question-row" class="next-row hidden">
+          </div>
+          <p id="scroll-hint" class="scroll-hint hidden">Please scroll below to continue.</p>
+          <div id="next-question-row" class="next-row hidden">
             <a id="warmup-next-btn" href="{{ next_url }}" class="btn-primary btn-disabled" style="text-decoration: none; display: inline-block;">
-                Saving...
+              Saving...
             </a>
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <!-- Chatbot Reflection Section -->
-    <section id="chat-section" class="chat-section hidden">
-        <div class="chat-thread" id="chat-thread"></div>
+        <section id="chat-section" class="chat-section hidden">
+          <div class="chat-thread" id="chat-thread"></div>
 
-        <div class="chat-input-wrapper" id="chat-input-wrapper">
+          <div class="chat-input-wrapper" id="chat-input-wrapper">
             <div class="chat-input-bar">
-            <textarea
+              <textarea
                 id="chat-input"
                 rows="3"
                 placeholder="Type your response here..."
-            ></textarea>
-            <button type="button" id="chat-send-btn" class="btn-primary">Send</button>
+              ></textarea>
+              <button type="button" id="chat-send-btn" class="btn-primary">Send</button>
             </div>
             <p class="chat-helper">Press <strong>Enter</strong> to send, or <strong>Shift + Enter</strong> for a new line.</p>
-        </div>
+          </div>
 
-        <div id="chat-next-row" class="next-row hidden" style="text-align: center;">
+          <div id="chat-next-row" class="next-row hidden" style="text-align: center;">
             <a id="chat-next-btn" href="{{ next_url }}" class="btn-primary btn-disabled" style="text-decoration: none; display: inline-block;">
-                Saving...
+              Saving...
             </a>
-        </div>
-    </section>
+          </div>
+        </section>
+      </div>
+    </div>
 
-    <!-- Stage 1 Dev Navigation Bar (For verifying all 18 items quickly) -->
     {% if show_dev_nav %}
     <footer class="dev-nav">
       <span>Dev Preview — {{ participant_id }} | {{ profile_key }} | {{ item.pilot_id }} ({{ item.source_id }})</span>

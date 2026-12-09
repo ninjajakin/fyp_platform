@@ -1,0 +1,230 @@
+{
+  "study_version": "main_v1",
+  "session_profiles": {
+    "MAIN_A": {
+      "prompt_version": "V2",
+      "rig_order": "Q17_then_Q18",
+      "item_sequence": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q17",
+        "Q12",
+        "Q18",
+        "Q19",
+        "Q20"
+      ]
+    },
+    "MAIN_B": {
+      "prompt_version": "V2",
+      "rig_order": "Q18_then_Q17",
+      "item_sequence": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q18",
+        "Q12",
+        "Q17",
+        "Q19",
+        "Q20"
+      ]
+    }
+  },
+  "items": [
+    {
+      "pilot_id": "Q01",
+      "tier": "Warm-up",
+      "source_id": "Single_1",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "none",
+      "complexity_score": 1.0,
+      "seed": 3000,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q01_Single_1"
+    },
+    {
+      "pilot_id": "Q02",
+      "tier": "Warm-up",
+      "source_id": "Single_2",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "none",
+      "complexity_score": 1.0,
+      "seed": 3001,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q02_Single_2"
+    },
+    {
+      "pilot_id": "Q03",
+      "tier": "Baseline",
+      "source_id": "Single_9",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "always",
+      "complexity_score": 2.0,
+      "seed": 3002,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q03_Single_9"
+    },
+    {
+      "pilot_id": "Q05",
+      "tier": "Baseline",
+      "source_id": "Multi_1",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "always",
+      "complexity_score": 2.5,
+      "seed": 3004,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q05_Multi_1"
+    },
+    {
+      "pilot_id": "Q06",
+      "tier": "Moderate Challenge",
+      "source_id": "Single_4",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "conditional_primary",
+      "complexity_score": 2.7,
+      "seed": 3005,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q06_Single_4"
+    },
+    {
+      "pilot_id": "Q07",
+      "tier": "Moderate Challenge",
+      "source_id": "Single_5",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "conditional_fallback",
+      "complexity_score": 3.0,
+      "seed": 3006,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q07_Single_5"
+    },
+    {
+      "pilot_id": "Q17",
+      "tier": "Induced Failure",
+      "source_id": "Multi_7",
+      "rigged": true,
+      "rig_metadata": {
+        "option_omission": true,
+        "omitted_asset": "alternatives[0] (archived as solution.png)",
+        "retained_options": "alternatives[1:9] (8 OMSS distractors)",
+        "active_rules": [
+          "BigShape: DISTRIBUTE_THREE(COLOR)",
+          "BigShape: PROGRESSION(ANGLE)",
+          "BigShape: DISTRIBUTE_THREE(SHAPE)",
+          "LittleShape: DISTRIBUTE_THREE(COLOR)",
+          "LittleShape: PROGRESSION(SIZE)",
+          "LittleShape: ARITHMETIC(LITTLESHAPENUMBER)"
+        ],
+        "grid_corruption": {
+          "enabled": true,
+          "original_file": "problem_original.png",
+          "modified_file": "problem.png",
+          "target_cell": "[PLACEHOLDER: e.g., Row 2, Col 3]",
+          "target_element": "[PLACEHOLDER: e.g., LittleShape]",
+          "broken_rule": "[PLACEHOLDER: e.g., PROGRESSION(SIZE) or ARITHMETIC(LITTLESHAPENUMBER)]",
+          "modification_description": "[PLACEHOLDER: Describe exact visual edit made]",
+          "edited_by": "PI",
+          "edit_date": "[PLACEHOLDER: YYYY-MM-DD]"
+        }
+      },
+      "correct_option": null,
+      "reflection_mode": "always",
+      "complexity_score": 8.1,
+      "seed": 3016,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q17_Multi_7"
+    },
+    {
+      "pilot_id": "Q12",
+      "tier": "Buffer",
+      "source_id": "Multi_9",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "none",
+      "complexity_score": 5.1,
+      "seed": 3011,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q12_Multi_9"
+    },
+    {
+      "pilot_id": "Q18",
+      "tier": "Induced Failure",
+      "source_id": "Multi_6",
+      "rigged": true,
+      "rig_metadata": {
+        "option_omission": true,
+        "omitted_asset": "alternatives[0] (archived as solution.png)",
+        "retained_options": "alternatives[1:9] (8 OMSS distractors)",
+        "active_rules": [
+          "LittleShape: DISTRIBUTE_THREE(SHAPE)",
+          "LittleShape: PROGRESSION(ANGLE)",
+          "LittleShape: ARITHMETIC(LITTLESHAPENUMBER)",
+          "Line: DISTRIBUTE_THREE(LINETYPE)",
+          "Line: PROGRESSION(ANGLE)",
+          "Line: ARITHMETIC(LINENUMBER)"
+        ],
+        "grid_corruption": {
+          "enabled": true,
+          "original_file": "problem_original.png",
+          "modified_file": "problem.png",
+          "target_cell": "[PLACEHOLDER: e.g., Row 2, Col 3]",
+          "target_element": "[PLACEHOLDER: e.g., Line or LittleShape]",
+          "broken_rule": "[PLACEHOLDER: e.g., PROGRESSION(ANGLE) or ARITHMETIC(LINENUMBER)]",
+          "modification_description": "[PLACEHOLDER: Describe exact visual edit made]",
+          "edited_by": "PI",
+          "edit_date": "[PLACEHOLDER: YYYY-MM-DD]"
+        }
+      },
+      "correct_option": null,
+      "reflection_mode": "always",
+      "complexity_score": 8.5,
+      "seed": 3017,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q18_Multi_6"
+    },
+    {
+      "pilot_id": "Q19",
+      "tier": "Recovery",
+      "source_id": "Single_8",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "always",
+      "complexity_score": 2.3,
+      "seed": 3018,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q19_Single_8"
+    },
+    {
+      "pilot_id": "Q20",
+      "tier": "Recovery",
+      "source_id": "Multi_2",
+      "rigged": false,
+      "rig_metadata": null,
+      "correct_option": 1,
+      "reflection_mode": "always",
+      "complexity_score": 2.8,
+      "seed": 3019,
+      "time_limit_sec": 120,
+      "asset_dir": "pilot_matrices_sorted/individual_assets/Q20_Multi_2"
+    }
+  ]
+}

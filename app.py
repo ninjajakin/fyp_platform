@@ -13,7 +13,7 @@ app.secret_key = "local-pilot-dev-key"  # Used only for local Flask session stat
 SHOW_DEV_NAV = False
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MANIFEST_PATH = os.path.join(BASE_DIR, "static", "assets", "pilot_manifest.json")
+MANIFEST_PATH = os.path.join(BASE_DIR, "static", "assets", "main_manifest.json")    # change to pilot_manifest.json if running pilot tests
 PROMPTS_PATH = os.path.join(BASE_DIR, "config_prompts.json")
 DATA_DIR = os.path.join(BASE_DIR, "data")
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -102,7 +102,7 @@ def build_session_items(manifest, profile_key, participant_id):
             "complexity_score": item["complexity_score"],
             "rigged": item["rigged"],
             "correct_option": item["correct_option"],
-            "trigger_reflection": item["trigger_reflection"],
+            "reflection_mode": item["reflection_mode"],
             "time_limit_sec": item.get("time_limit_sec", 120),
             "problem_url": f"{base_url}/problem.png",
             "options": options,
@@ -133,6 +133,7 @@ def setup():
         session["participant_id"] = participant_id
         session["profile_key"] = profile_key
         session["demographics"] = demographics
+        session["moderate_reflection_done"] = False
 
         # Initialize the full JSON log immediately so session metadata is preserved
         _, json_path = get_session_file_paths(session_id)
@@ -162,12 +163,12 @@ def welcome():
 
     return render_template(
         "interstitial.html",
-        page_title="Welcome — Cognitive Workflows Study",
-        headline="Welcome to the Cognitive Workflows Study",
+        page_title="Welcome — Visual Cognition Study",
+        headline="Welcome to the Visual Cognition Study",
         body_text=(
-            "This study maps how individuals sequence visual information during problem-solving tasks. "
-            "You will be presented with a series of visual grids. Your objective is to identify the "
-            "correct missing piece for each grid."
+            "This study explores what goes through people's minds during visual tasks. You will be "
+            "presented with a series of visual grids. Your objective is to identify the correct "
+            "missing piece for each grid."
         ),
         guidelines=[
             "Take your time to consider your choices.",
@@ -195,8 +196,7 @@ def phase_intro(phase_name):
             headline="Warm-Up Phase",
             body_text=(
                 "The first few grids are designed to help you familiarize yourself with the interface "
-                "and the format of the tasks. As you complete these initial grids, pay attention to "
-                "how you make your visual choices."
+                "and the format of the tasks. You will have 2 minutes per task."
             ),
             guidelines=[],
             button_text="Start Warm-Up",
@@ -210,7 +210,7 @@ def phase_intro(phase_name):
         )
         # Jump to the first reflection item (Q03 -> idx=2)
         first_main_idx = next(
-            (i for i, it in enumerate(items) if it["trigger_reflection"]), 0
+            (i for i, it in enumerate(items) if it["tier"] != "Warm-up"), 0
         )
         return render_template(
             "interstitial.html",
@@ -218,8 +218,9 @@ def phase_intro(phase_name):
             headline="Main Phase",
             body_text=(
                 "You have completed the warm-up phase. For the remaining grids, the system will "
-                "occasionally ask you to briefly describe how you approached the task. You do not "
-                "need to write a lengthy essay; simply provide a brief recount of your steps."
+                "occasionally ask you to briefly describe what went on in your mind. You do not "
+                "need to write a lengthy essay; simply share whatever came to mind. There is no "
+                "time limit to preparing your response."
             ),
             guidelines=[],
             button_text="Continue",
@@ -248,10 +249,16 @@ def experiment():
     idx = max(0, min(idx, len(items) - 1))
     current_item = items[idx]
 
-    # Route smoothly from last Warm-up item -> Main Phase Transition -> Main items -> Complete
+    # Resolve Q07 (conditional_fallback) based on whether Q06 already triggered a reflection
+    if current_item["reflection_mode"] == "conditional_fallback":
+        current_item["reflection_mode"] = (
+            "none" if session.get("moderate_reflection_done", False) else "always"
+        )
+
+    # Route Warm-up -> Main Phase Transition -> Main items -> Complete
     if idx >= len(items) - 1:
         next_url = url_for("complete")
-    elif not current_item["trigger_reflection"] and items[idx + 1]["trigger_reflection"]:
+    elif current_item["tier"] == "Warm-up" and items[idx + 1]["tier"] != "Warm-up":
         next_url = url_for("phase_intro", phase_name="main")
     else:
         next_url = url_for("experiment", idx=idx + 1)
@@ -357,6 +364,13 @@ def log_trial():
 
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(full_log, f, indent=2)
+
+    # Record if Q06 (conditional_primary) triggered a reflection so Q07 skips reflection
+    if (
+        payload.get("reflection_mode") == "conditional_primary"
+        and payload.get("reflection") is not None
+    ):
+        session["moderate_reflection_done"] = True
 
     return jsonify({"status": "ok", "saved_trial": payload.get("pilot_id")})
 
