@@ -3,4 +3,5 @@ __pycache__/
 *.pyc
 data/
 analysis_output/
+main_analysis_output/
 .DS_Store
